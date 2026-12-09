@@ -12,6 +12,10 @@ VIA connects Midnight to its cross-chain network. VIA is not a bridge — it is 
 VIA is live on **Midnight mainnet** (VIA chain ID `64364449`) and **Midnight Preview** (`64364450`). The examples and addresses on this page use Midnight Preview and Cardano Preprod; [Networks and Contract Identity](#networks-and-contract-identity) below lists what differs on mainnet.
 :::
 
+:::warning Midnight testnet is offline
+Midnight reset its Preview testnet on November 7, 2026, after its Ledger 9 network upgrade. The reset started Preview over from an empty chain, so the Preview USDM contract and token on this page no longer exist. Testnet transfers between Cardano Preprod and Midnight Preview fail. The reset doesn't affect mainnet.
+:::
+
 The live reference integration is USDM, deployed and running cross-chain native transfers in both directions between Midnight and Cardano — see the [Transfer USDM guide](/docs/examples/guides/usdm-cardano-midnight). This page covers how a Midnight client works.
 
 ---

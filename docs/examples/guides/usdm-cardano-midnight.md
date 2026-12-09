@@ -14,6 +14,12 @@ VIA is not a bridge. It is a cross-chain messaging network, and this transfer is
 The USDM contracts are live on Cardano Mainnet ↔ Midnight mainnet and on Cardano Preprod ↔ Midnight Preview — anyone can use them. Launching your **own** cross-chain native token on Cardano or Midnight works differently: it is a guided process you do together with VIA. The [Cardano overview](/docs/examples/cardano/overview) explains both.
 :::
 
+:::warning 750 USDM per transfer on mainnet
+VIA caps each mainnet USDM transfer at 750 USDM, in either direction. The cap is a security measure. Midnight upgrades its network often, and VIA's USDM contract on Midnight accepts each transfer with a single signature. On other chains, VIA can require several signers to approve each message.
+
+A transfer over 750 USDM leaves your wallet, but VIA delivers it only after VIA reviews and approves it. To move more than 750 USDM, [open a support ticket in the VIA Discord](https://discord.gg/h4rBhukkWz) before you send. Testnet has no cap.
+:::
+
 ---
 
 ## Networks
@@ -26,6 +32,10 @@ Cross-chain Native Transfers (CCNTs) for USDM are live on testnet and mainnet, s
 | `mainnet` | Mainnet | mainnet |
 
 The deployed contracts only route within their pair, so mixed combinations do not exist. Everything below — commands, code, recipients — is identical on both networks.
+
+:::warning Midnight testnet is offline
+Midnight reset its Preview testnet on November 7, 2026, after its Ledger 9 network upgrade. The reset started Preview over from an empty chain, so VIA's testnet USDM contract on Midnight no longer exists. Testnet transfers fail in both directions. The reset doesn't affect mainnet.
+:::
 
 ---
 
