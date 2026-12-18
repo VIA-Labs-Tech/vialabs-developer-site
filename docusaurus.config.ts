@@ -130,6 +130,10 @@ const config: Config = {
               label: 'Supported Networks',
               to: '/docs/general/supported-networks',
             },
+            {
+              label: 'viakit',
+              to: '/docs/viakit/overview',
+            },
           ],
         },
         {
@@ -146,6 +150,10 @@ const config: Config = {
             {
               label: 'Private Oracle',
               to: '/docs/examples/private-oracle',
+            },
+            {
+              label: 'viakit',
+              to: '/docs/viakit/quickstart',
             },
           ],
         },

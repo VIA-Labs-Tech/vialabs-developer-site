@@ -76,6 +76,46 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: "category",
+      label: "viakit",
+      collapsed: false,
+      items: [
+        "viakit/overview",
+        "viakit/quickstart",
+        "viakit/how-it-works",
+        {
+          type: "category",
+          label: "Chains & Wallets",
+          collapsed: false,
+          items: [
+            "viakit/chains-and-wallets",
+            "viakit/chains/evm",
+            "viakit/chains/cardano",
+            "viakit/chains/midnight",
+            "viakit/chains/stellar",
+          ],
+        },
+        "viakit/wallet-kit",
+        "viakit/bridges-and-tokens",
+        "viakit/ui-and-theming",
+        "viakit/recipes",
+        "viakit/without-react",
+        "viakit/going-live",
+        {
+          type: "category",
+          label: "viakit Reference",
+          collapsed: true,
+          items: [
+            "viakit/hooks",
+            "viakit/components",
+            "viakit/core-api",
+            "viakit/package-options",
+            "viakit/errors-and-blockers",
+          ],
+        },
+      ],
+    },
+    {
+      type: "category",
       label: "Reference",
       collapsed: false,
       items: [

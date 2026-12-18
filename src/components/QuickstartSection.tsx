@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from '@docusaurus/Link';
-import { HelloIcon, BurnMintIcon, LockMintIcon, LockReleaseIcon, OracleIcon, ArrowIcon } from './icons';
+import { HelloIcon, BurnMintIcon, LockMintIcon, LockReleaseIcon, OracleIcon, WidgetIcon, ArrowIcon } from './icons';
 import Section from './Section';
 
 type QuickstartItem = {
@@ -40,6 +40,12 @@ const quickstarts: QuickstartItem[] = [
     title: 'Private Oracle',
     description: 'Connect any off-chain data source to your smart contracts across chains.',
     link: '/docs/examples/private-oracle',
+  },
+  {
+    icon: <WidgetIcon />,
+    title: 'viakit',
+    description: 'Put a token bridge on your website with React: wallets, quotes, transfers and tracking.',
+    link: '/docs/viakit/quickstart',
   },
 ];
 

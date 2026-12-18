@@ -80,6 +80,43 @@ const TREE: Item[] = [
     ],
   },
   {
+    label: 'viakit',
+    collapsed: false,
+    items: [
+      {label: 'Overview', to: '/docs/viakit/overview'},
+      {label: 'Quickstart', to: '/docs/viakit/quickstart'},
+      {label: 'How It Works', to: '/docs/viakit/how-it-works'},
+      {
+        label: 'Chains & Wallets',
+        collapsed: false,
+        items: [
+          {label: 'Overview', to: '/docs/viakit/chains-and-wallets'},
+          {label: 'EVM', to: '/docs/viakit/chains/evm'},
+          {label: 'Cardano', to: '/docs/viakit/chains/cardano'},
+          {label: 'Midnight', to: '/docs/viakit/chains/midnight'},
+          {label: 'Stellar', to: '/docs/viakit/chains/stellar'},
+        ],
+      },
+      {label: 'Use as a Wallet Kit', to: '/docs/viakit/wallet-kit'},
+      {label: 'Bridges & Tokens', to: '/docs/viakit/bridges-and-tokens'},
+      {label: 'UI & Theming', to: '/docs/viakit/ui-and-theming'},
+      {label: 'Recipes', to: '/docs/viakit/recipes'},
+      {label: 'Without React', to: '/docs/viakit/without-react'},
+      {label: 'Going Live & Troubleshooting', to: '/docs/viakit/going-live'},
+      {
+        label: 'viakit Reference',
+        collapsed: true,
+        items: [
+          {label: 'Hooks', to: '/docs/viakit/hooks'},
+          {label: 'Components', to: '/docs/viakit/components'},
+          {label: 'Core API', to: '/docs/viakit/core-api'},
+          {label: 'Package Options', to: '/docs/viakit/package-options'},
+          {label: 'Errors & Blockers', to: '/docs/viakit/errors-and-blockers'},
+        ],
+      },
+    ],
+  },
+  {
     label: 'Reference',
     collapsed: false,
     items: [
