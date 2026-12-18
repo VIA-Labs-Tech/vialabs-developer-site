@@ -9,13 +9,13 @@ description: Use VIA's built-in tokens, add the VIA Router, or bridge your own c
 
 `@viakit/bridge-vialabs` contains **two bridges**. Use either one, or both side by side.
 
-| | Token bridge | VIA Router |
-|---|---|---|
-| Function | `vialabs()` | `viaRouter()` |
+|               | Token bridge                                              | VIA Router                                |
+| ------------- | --------------------------------------------------------- | ----------------------------------------- |
+| Function      | `vialabs()`                                               | `viaRouter()`                             |
 | What it moves | Tokens with a VIA contract on each chain, including yours | Any pair of tokens the router can connect |
-| Route | One message, straight to the destination | One or more hops, chosen by VIA's API |
-| Quotes | One | Up to two: cheapest and fastest |
-| Networks | Mainnet and testnet | Testnet only for now |
+| Route         | One message, straight to the destination                  | One or more hops, chosen by VIA's API     |
+| Quotes        | One                                                       | Up to two: cheapest and fastest           |
+| Networks      | Mainnet and testnet                                       | Testnet only for now                      |
 
 ---
 
@@ -53,10 +53,7 @@ import { viaRouter } from '@viakit/bridge-vialabs/router'
 export const core = createCore({
   network: 'testnet',
   chains: [evm()],
-  bridges: [
-    vialabs({ chains: [viaEvm()] }),
-    viaRouter({ chains: [viaEvm()] }),
-  ],
+  bridges: [vialabs({ chains: [viaEvm()] }), viaRouter({ chains: [viaEvm()] })],
 })
 ```
 
@@ -70,6 +67,33 @@ The router's token list is loaded after the app starts, so its tokens join the p
 
 ---
 
+## Different Bridges per Network
+
+A plain list of bridges is used on mainnet and testnet. To choose per network, give `bridges` a list for each. This app has the router on testnet only:
+
+```ts
+import { createCore } from '@viakit/core'
+import { evm } from '@viakit/chain-evm'
+import { vialabs } from '@viakit/bridge-vialabs'
+import { viaEvm } from '@viakit/bridge-vialabs/evm'
+import { viaRouter } from '@viakit/bridge-vialabs/router'
+
+const via = vialabs({ chains: [viaEvm()] })
+const router = viaRouter({ chains: [viaEvm()] })
+
+export const core = createCore({
+  chains: [evm()],
+  bridges: {
+    testnet: [via, router],
+    mainnet: [via],
+  },
+})
+```
+
+A bridge that isn't in a network's list is never asked for anything there. Set both lists; one can be empty.
+
+---
+
 ## Add Your Own Token
 
 If you deployed a cross-chain token with the [VIA contracts](/docs/general/contract-source), viakit can bridge it. You describe the token once: where it is deployed, and what kind of contract it is on each chain.
@@ -78,18 +102,18 @@ If you deployed a cross-chain token with the [VIA contracts](/docs/general/contr
 
 On EVM chains there are two kinds for your own contracts:
 
-| Kind | Your contract | viakit calls |
-|---|---|---|
+| Kind           | Your contract                                                                | viakit calls                                                                    |
+| -------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | `lock-release` | A separate bridge contract takes the token from the user, to lock or burn it | `approve`, then `bridge(bytes32 recipient, uint64 destChainId, uint256 amount)` |
-| `burn-mint` | The token is its own bridge, and burns and mints itself | `bridge(bytes32 recipient, uint64 destChainId, uint256 amount, string text)` |
+| `burn-mint`    | The token is its own bridge, and burns and mints itself                      | `bridge(bytes32 recipient, uint64 destChainId, uint256 amount, string text)`    |
 
 Both kinds also need the public `gateway()` getter, which `ViaIntegrationV1` already gives your contract.
 
 **For the contracts on this site:**
 
-| Contract | Kind | `token` |
-|---|---|---|
-| `VIALockerRelease`, from [Lock & Release Token](/docs/examples/lock-release-token) | `lock-release` | The ERC20 it locks |
+| Contract                                                                            | Kind           | `token`                        |
+| ----------------------------------------------------------------------------------- | -------------- | ------------------------------ |
+| `VIALockerRelease`, from [Lock & Release Token](/docs/examples/lock-release-token)  | `lock-release` | The ERC20 it locks             |
 | `VIAMintBurnTokenMinimal`, from [Burn & Mint Token](/docs/examples/burn-mint-token) | `lock-release` | The same address as `contract` |
 
 :::caution Check your `bridge()` signature
@@ -161,13 +185,13 @@ That's it. MYT is now in the token picker, its balance is read for every connect
 
 ### Optional settings
 
-| Field | On | What it does |
-|---|---|---|
-| `limits` | Token | `{ min, max }` per transfer, as text: `{ max: '1000' }` |
-| `fee` | Token or deployment | A fee of yours to show on the quote: `{ amount, token?, deducted? }` |
-| `etaSec` | Deployment | Delivery time when sending from this chain |
-| `peers` | Deployment | The chain IDs this contract is connected to. Leave it out when every deployment is connected to every other |
-| `name`, `icon` | Deployment | Shown in the UI |
+| Field          | On                  | What it does                                                                                                |
+| -------------- | ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `limits`       | Token               | `{ min, max }` per transfer, as text: `{ max: '1000' }`                                                     |
+| `fee`          | Token or deployment | A fee of yours to show on the quote: `{ amount, token?, deducted? }`                                        |
+| `etaSec`       | Deployment          | Delivery time when sending from this chain                                                                  |
+| `peers`        | Deployment          | The chain IDs this contract is connected to. Leave it out when every deployment is connected to every other |
+| `name`, `icon` | Deployment          | Shown in the UI                                                                                             |
 
 :::caution `fee` and `limits` don't charge or enforce anything on chain
 They tell viakit what your contract does, so the user sees the right numbers. They must match your contract.

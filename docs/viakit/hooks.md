@@ -17,16 +17,16 @@ import { useBridge, useWallets } from '@viakit/react'
 
 ## Overview
 
-| Group | Hooks |
-|---|---|
-| [Core](#core) | `useCore`, `useStore` |
-| [Wallets](#wallets) | `useWallets`, `useWallet`, `usePreferred` |
-| [Families](#families) | `useFamilies` |
-| [Balances](#balances) | `useBalances`, `useBalance` |
+| Group                                | Hooks                                                                |
+| ------------------------------------ | -------------------------------------------------------------------- |
+| [Core](#core)                        | `useCore`, `useStore`                                                |
+| [Wallets](#wallets)                  | `useWallets`, `useWallet`, `usePreferred`                            |
+| [Families](#families)                | `useFamilies`                                                        |
+| [Balances](#balances)                | `useBalances`, `useBalance`                                          |
 | [Chains & Network](#chains--network) | `useChains`, `useChain`, `useChainLookup`, `useNetwork`, `useRoutes` |
-| [Bridge](#bridge) | `useBridge`, `useBridgeUrl` |
-| [Transfers](#transfers) | `useTransfers`, `useTransfer`, `useTransferDisplay` |
-| [UI](#ui) | `useWalletDrawer`, `useTransferView`, `useToast`, `useAppearance` |
+| [Bridge](#bridge)                    | `useBridge`, `useBridgeUrl`                                          |
+| [Transfers](#transfers)              | `useTransfers`, `useTransfer`, `useTransferDisplay`                  |
+| [UI](#ui)                            | `useWalletDrawer`, `useTransferView`, `useToast`, `useAppearance`    |
 
 ---
 
@@ -75,17 +75,17 @@ export function QuoteCount() {
 
 Everything about wallets: what is connected, what can be connected, and the actions.
 
-| Field | Type | What it is |
-|---|---|---|
-| `connected` | `SessionState[]` | Every connected wallet, all families |
-| `families` | `FamilyWallets[]` | Wallets per chain family, see below |
-| `needsReconnect` | `WalletOffer[]` | Connected last time, one click away |
-| `restoring` | `boolean` | Saved wallets are still being brought back. Until it is `false`, "nothing connected" isn't certain |
-| `pairing` | `Pairing \| null` | A phone connection waiting for its QR code to be scanned |
-| `connect(wallet)` | `Promise<SessionState>` | Connects a wallet. Rejects if the user declines |
-| `cancel(wallet)` | `void` | Gives up on a connection in progress |
-| `disconnect(wallet)` | `Promise<void>` | Disconnects it |
-| `setPreferred(wallet)` | `void` | Gives it the star |
+| Field                  | Type                    | What it is                                                                                         |
+| ---------------------- | ----------------------- | -------------------------------------------------------------------------------------------------- |
+| `connected`            | `SessionState[]`        | Every connected wallet, all families                                                               |
+| `families`             | `FamilyWallets[]`       | Wallets per chain family, see below                                                                |
+| `needsReconnect`       | `WalletOffer[]`         | Connected last time, one click away                                                                |
+| `restoring`            | `boolean`               | Saved wallets are still being brought back. Until it is `false`, "nothing connected" isn't certain |
+| `pairing`              | `Pairing \| null`       | A phone connection waiting for its QR code to be scanned                                           |
+| `connect(wallet)`      | `Promise<SessionState>` | Connects a wallet. Rejects if the user declines                                                    |
+| `cancel(wallet)`       | `void`                  | Gives up on a connection in progress                                                               |
+| `disconnect(wallet)`   | `Promise<void>`         | Disconnects it                                                                                     |
+| `setPreferred(wallet)` | `void`                  | Gives it the star                                                                                  |
 
 Each entry in `families` has:
 
@@ -179,12 +179,12 @@ export function Account() {
 }
 ```
 
-| Field | What it is |
-|---|---|
-| `client(chain)` | Reads a chain, with no wallet. `evm` takes a chain ID, the others a network name such as `'preprod'` |
-| `wallet` | The preferred connected wallet with its own API, or `undefined` |
-| `wallets` | Every connected wallet of the family |
-| `walletClient(chainId)` | EVM only. viem's wallet client, or `undefined` |
+| Field                   | What it is                                                                                           |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| `client(chain)`         | Reads a chain, with no wallet. `evm` takes a chain ID, the others a network name such as `'preprod'` |
+| `wallet`                | The preferred connected wallet with its own API, or `undefined`                                      |
+| `wallets`               | Every connected wallet of the family                                                                 |
+| `walletClient(chainId)` | EVM only. viem's wallet client, or `undefined`                                                       |
 
 **Re-renders** on any wallet change. [Use as a Wallet Kit](/docs/viakit/wallet-kit) has every family's client and wallet, with examples.
 
@@ -196,11 +196,11 @@ export function Account() {
 
 The balances of the connected wallets, narrowed by any of `chain`, `token` and `owner`.
 
-| Field | Type | What it is |
-|---|---|---|
-| `balances` | `Balance[]` | `{ token, owner, amount, updatedAt }` |
-| `loading` | `boolean` | A read is in progress |
-| `refresh()` | `void` | Reads everything again now |
+| Field       | Type        | What it is                            |
+| ----------- | ----------- | ------------------------------------- |
+| `balances`  | `Balance[]` | `{ token, owner, amount, updatedAt }` |
+| `loading`   | `boolean`   | A read is in progress                 |
+| `refresh()` | `void`      | Reads everything again now            |
 
 Balances refresh every 30 seconds while a component using them is mounted.
 
@@ -249,12 +249,12 @@ export function SourceBalance() {
 
 What is loaded on the current network.
 
-| Field | Type | What it is |
-|---|---|---|
-| `network` | `'mainnet' \| 'testnet'` | The current network |
-| `chains` | `Chain[]` | Its chains |
-| `tokens` | `Token[]` | Every token the core knows on them |
-| `bridges` | `Record<string, string>` | Bridge names by ID, so you can show `bridges[quote.bridge]` |
+| Field     | Type                     | What it is                                                          |
+| --------- | ------------------------ | ------------------------------------------------------------------- |
+| `network` | `'mainnet' \| 'testnet'` | The current network                                                 |
+| `chains`  | `Chain[]`                | Its chains                                                          |
+| `tokens`  | `Token[]`                | Every token the core knows on them                                  |
+| `bridges` | `Record<string, string>` | Names of its bridges by ID, so you can show `bridges[quote.bridge]` |
 
 ### `useChain(id)`
 
@@ -275,10 +275,10 @@ export function ChainNames({ ids }: { ids: number[] }) {
 
 ### `useNetwork()`
 
-| Field | Type | What it is |
-|---|---|---|
-| `network` | `'mainnet' \| 'testnet'` | The current network |
-| `setNetwork(network)` | `Promise<void>` | Switches. Rejects with `BUSY` while a transfer is being sent |
+| Field                 | Type                     | What it is                                                   |
+| --------------------- | ------------------------ | ------------------------------------------------------------ |
+| `network`             | `'mainnet' \| 'testnet'` | The current network                                          |
+| `setNetwork(network)` | `Promise<void>`          | Switches. Rejects with `BUSY` while a transfer is being sent |
 
 ### `useRoutes()`
 
@@ -311,39 +311,39 @@ The bridge form: what is picked, the quotes, what is in the way, and every actio
 
 **State:**
 
-| Field | Type | What it is |
-|---|---|---|
-| `selection` | `Selection` | `from`, `to` (each `{ chain, token? }`), `amount`, `sender`, `recipient` |
-| `options` | `{ from: Token[], to: Token[] }` | What can be picked on each side |
-| `quotes` | `Quote[]` | All quotes, best first |
-| `quote` | `Quote?` | The one that will be used |
-| `quoting` | `boolean` | New quotes are loading |
-| `blockers` | `Blocker[]` | What is in the way. Empty means it can be sent. See [Blockers](/docs/viakit/errors-and-blockers#blockers) |
-| `submitting` | `boolean` | A submit is in progress |
-| `priceChanged` | `{ before, after }?` | Set when the price moved at submit, until the user answers |
-| `senders` | `SessionState[]` | Connected wallets that can send |
-| `recipients` | `SessionState[]` | Connected wallets that can receive |
-| `recipientTyped` | `boolean` | The user chose the recipient, so it isn't the default one |
-| `sourceFamily` | `Family?` | The chain family that sends |
-| `routes` | `Route[]` | The routes behind the current selection |
+| Field            | Type                             | What it is                                                                                                |
+| ---------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `selection`      | `Selection`                      | `from`, `to` (each `{ chain, token? }`), `amount`, `sender`, `recipient`                                  |
+| `options`        | `{ from: Token[], to: Token[] }` | What can be picked on each side                                                                           |
+| `quotes`         | `Quote[]`                        | All quotes, best first                                                                                    |
+| `quote`          | `Quote?`                         | The one that will be used                                                                                 |
+| `quoting`        | `boolean`                        | New quotes are loading                                                                                    |
+| `blockers`       | `Blocker[]`                      | What is in the way. Empty means it can be sent. See [Blockers](/docs/viakit/errors-and-blockers#blockers) |
+| `submitting`     | `boolean`                        | A submit is in progress                                                                                   |
+| `priceChanged`   | `{ before, after }?`             | Set when the price moved at submit, until the user answers                                                |
+| `senders`        | `SessionState[]`                 | Connected wallets that can send                                                                           |
+| `recipients`     | `SessionState[]`                 | Connected wallets that can receive                                                                        |
+| `recipientTyped` | `boolean`                        | The user chose the recipient, so it isn't the default one                                                 |
+| `sourceFamily`   | `Family?`                        | The chain family that sends                                                                               |
+| `routes`         | `Route[]`                        | The routes behind the current selection                                                                   |
 
 **Actions:**
 
-| Action | What it does |
-|---|---|
-| `set({ from, to, amount })` | Changes any of the three. A side takes a `Token`, or a `Chain` to pick the token later. `amount` is text: `'100.5'` |
-| `setDefaults({ from, to, asset })` | Fills the form by chain ID and asset name, such as `'USDC'` |
-| `pick(side, token, wallet?)` | Picks a token for `'from'` or `'to'`, and optionally the wallet to use |
-| `max()` | Sets the amount to the sender's whole balance |
-| `swap()` | Turns the form around |
-| `reset()` | Empties the form |
-| `setRecipient(address)` | Sends to another address |
-| `resetRecipient()` | Back to the user's own wallet |
-| `setSourceWallet(wallet)` | Sends from this wallet, and gives it the star |
-| `pickQuote(id)` | Chooses another quote |
-| `submit()` | Starts the transfer, and resolves to its `TransferRecord` |
-| `acceptPriceChange()` | Accepts the new price and submits |
-| `cancelPriceChange()` | Declines it |
+| Action                             | What it does                                                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `set({ from, to, amount })`        | Changes any of the three. A side takes a `Token`, or a `Chain` to pick the token later. `amount` is text: `'100.5'` |
+| `setDefaults({ from, to, asset })` | Fills the form by chain ID and asset name, such as `'USDC'`                                                         |
+| `pick(side, token, wallet?)`       | Picks a token for `'from'` or `'to'`, and optionally the wallet to use                                              |
+| `max()`                            | Sets the amount to the sender's whole balance                                                                       |
+| `swap()`                           | Turns the form around                                                                                               |
+| `reset()`                          | Empties the form                                                                                                    |
+| `setRecipient(address)`            | Sends to another address                                                                                            |
+| `resetRecipient()`                 | Back to the user's own wallet                                                                                       |
+| `setSourceWallet(wallet)`          | Sends from this wallet, and gives it the star                                                                       |
+| `pickQuote(id)`                    | Chooses another quote                                                                                               |
+| `submit()`                         | Starts the transfer, and resolves to its `TransferRecord`                                                           |
+| `acceptPriceChange()`              | Accepts the new price and submits                                                                                   |
+| `cancelPriceChange()`              | Declines it                                                                                                         |
 
 **Re-renders** on any change to the form. To follow one field, use `useStore(core.bridge, select)`.
 
@@ -405,13 +405,13 @@ The address looks like `?from=43113&token=0x…&to=7770&toToken=0x…&amount=5`.
 
 ### `useTransfers()`
 
-| Field | Type | What it is |
-|---|---|---|
-| `transfers` | `TransferRecord[]` | All saved transfers of the current network, newest first |
-| `retry(id, { force }?)` | `Promise<void>` | Continues a failed transfer. `force` is for `MAYBE_SENT`, after the user checked their wallet |
-| `remove(id)` | `void` | Removes it from the history |
-| `dismiss(id)` | `void` | Hides it from the tray and keeps it in the history |
-| `actions(id)` | `Action[]` | What the user can do about it, if the bridge offers anything |
+| Field                   | Type               | What it is                                                                                    |
+| ----------------------- | ------------------ | --------------------------------------------------------------------------------------------- |
+| `transfers`             | `TransferRecord[]` | All saved transfers of the current network, newest first                                      |
+| `retry(id, { force }?)` | `Promise<void>`    | Continues a failed transfer. `force` is for `MAYBE_SENT`, after the user checked their wallet |
+| `remove(id)`            | `void`             | Removes it from the history                                                                   |
+| `dismiss(id)`           | `void`             | Hides it from the tray and keeps it in the history                                            |
+| `actions(id)`           | `Action[]`         | What the user can do about it, if the bridge offers anything                                  |
 
 ### `useTransfer(id)`
 
@@ -430,18 +430,18 @@ export function Status({ id }: { id: string }) {
 
 Everything a status screen shows, worked out from the transfer and the time.
 
-| Field | What it is |
-|---|---|
-| `status` | The same as the transfer's |
-| `legs` | The send, then one leg per hop, each with `state`, `progress` (0 to 1) and links |
-| `ring` | `{ mode, left, total }`, in seconds, for a countdown |
-| `live` | The countdown should keep running |
-| `busy` | The wallet step being worked on |
-| `sourceTx`, `destTx` | `{ hash, url }` of the two transactions |
-| `scan` | The bridge's own page for this transfer |
-| `delivered` | When it arrived, and how long it took |
-| `error` | What went wrong |
-| `maybeSent` | It may already have gone out, so a retry needs `force` |
+| Field                | What it is                                                                       |
+| -------------------- | -------------------------------------------------------------------------------- |
+| `status`             | The same as the transfer's                                                       |
+| `legs`               | The send, then one leg per hop, each with `state`, `progress` (0 to 1) and links |
+| `ring`               | `{ mode, left, total }`, in seconds, for a countdown                             |
+| `live`               | The countdown should keep running                                                |
+| `busy`               | The wallet step being worked on                                                  |
+| `sourceTx`, `destTx` | `{ hash, url }` of the two transactions                                          |
+| `scan`               | The bridge's own page for this transfer                                          |
+| `delivered`          | When it arrived, and how long it took                                            |
+| `error`              | What went wrong                                                                  |
+| `maybeSent`          | It may already have gone out, so a retry needs `force`                           |
 
 It doesn't tick by itself. Pass a changing `now` for a live countdown:
 
@@ -472,12 +472,12 @@ export function Countdown({ id }: { id: string }) {
 
 Opens the shared wallet drawer from anywhere.
 
-| Field | What it is |
-|---|---|
-| `open(tab?, { connect }?)` | Opens it on `'assets'` (default) or `'transactions'`. Pass a family as `connect` to go straight to its wallets |
-| `close()` | Closes it |
-| `setTab(tab)` | Changes the tab |
-| `isOpen`, `tab`, `connectFamily` | Where it is now |
+| Field                            | What it is                                                                                                     |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `open(tab?, { connect }?)`       | Opens it on `'assets'` (default) or `'transactions'`. Pass a family as `connect` to go straight to its wallets |
+| `close()`                        | Closes it                                                                                                      |
+| `setTab(tab)`                    | Changes the tab                                                                                                |
+| `isOpen`, `tab`, `connectFamily` | Where it is now                                                                                                |
 
 ```tsx
 import { useWalletDrawer } from '@viakit/react'

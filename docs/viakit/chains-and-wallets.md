@@ -51,7 +51,7 @@ export default defineConfig({
 })
 ```
 
-It looks at which chain packages you installed and adds only what they need. With Cardano or Midnight installed it also takes care of the logos, so you can drop the `optimizeDeps` line from the Quickstart.
+It looks at which chain packages you installed and adds only what they need. It also takes care of the logos in every app, so you can drop the `optimizeDeps` line from the Quickstart.
 
 ---
 

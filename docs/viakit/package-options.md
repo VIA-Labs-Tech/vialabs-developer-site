@@ -132,7 +132,7 @@ For Cardano, use `wcCardano` from `@viakit/walletconnect/cardano`. Both can shar
 
 ## `viakit()`
 
-The Vite plugin. It finds out which chain packages you installed, and adds only what those need.
+The Vite plugin. It makes the logos load in development, finds out which chain packages you installed, and adds only what those need.
 
 | Option     | Type      | Default        | What it does                         |
 | ---------- | --------- | -------------- | ------------------------------------ |

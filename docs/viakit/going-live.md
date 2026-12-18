@@ -27,10 +27,10 @@ A bridge that works on your machine needs **a few changes before production**: a
 
 viakit calls two VIA services from the user's browser:
 
-| Service | Used for | Without access |
-|---|---|---|
+| Service      | Used for                             | Without access                                                          |
+| ------------ | ------------------------------------ | ----------------------------------------------------------------------- |
 | Tracking API | Knowing when a transfer is delivered | Transfers still go through, but stay on "awaiting delivery" in your app |
-| Router API | Tokens and quotes of the VIA Router | The router offers no routes |
+| Router API   | Tokens and quotes of the VIA Router  | The router offers no routes                                             |
 
 **They only answer pages on addresses that VIA has allowed.** `http://localhost:5173` and `http://localhost:3000` are allowed, so everything works while you develop. Your own domain is not, until VIA adds it.
 
@@ -40,12 +40,12 @@ Ask for access on [Discord](https://discord.gg/h4rBhukkWz) before you launch, an
 
 ## Keys
 
-| Key | In the browser? |
-|---|---|
-| Blockfrost (Cardano) | **No.** Put a proxy in front and pass its `url` |
-| Blockfrost (Midnight, optional) | **No.** Same, with a full `https://` URL |
-| RPC URL with a key in it | Only if the provider lets you restrict it to your domain |
-| WalletConnect project ID | Yes. Restrict it to your domain in the Reown dashboard |
+| Key                             | In the browser?                                          |
+| ------------------------------- | -------------------------------------------------------- |
+| Blockfrost (Cardano)            | **No.** Put a proxy in front and pass its `url`          |
+| Blockfrost (Midnight, optional) | **No.** Same, with a full `https://` URL                 |
+| RPC URL with a key in it        | Only if the provider lets you restrict it to your domain |
+| WalletConnect project ID        | Yes. Restrict it to your domain in the Reown dashboard   |
 
 A Blockfrost proxy with nginx:
 
@@ -65,12 +65,14 @@ cardano({ blockfrost: { mainnet: { url: '/blockfrost-mainnet' } } })
 
 ## Networks
 
-| You set | What users get |
-|---|---|
-| `network: 'mainnet'` | Always start on mainnet |
-| Nothing | Their last choice, or **testnet** on the first visit |
+| You set              | What users get                                       |
+| -------------------- | ---------------------------------------------------- |
+| `network: 'mainnet'` | Always start on mainnet                              |
+| Nothing              | Their last choice, or **testnet** on the first visit |
 
 `network` only decides where the app starts. If you want one network only, also hide the switch: `<Header showNetworkToggle={false} />`.
+
+To try a bridge on testnet before your mainnet users see it, give `createCore` [a list of bridges per network](/docs/viakit/bridges-and-tokens#different-bridges-per-network).
 
 ---
 
@@ -104,13 +106,13 @@ A failed transfer is a separate event, so listen to both.
 
 ### Logos are missing during development
 
-Vite bundled the logo package in advance. In an EVM-only app, add this to `vite.config.ts` and restart:
+Vite bundled the logo package in advance. Add this to `vite.config.ts` and restart:
 
 ```ts
 optimizeDeps: { exclude: ['@viakit/icons'] },
 ```
 
-With Cardano or Midnight, use the [`viakit()` plugin](/docs/viakit/chains-and-wallets#the-vite-plugin), which does it for you.
+The [`viakit()` plugin](/docs/viakit/chains-and-wallets#the-vite-plugin) does the same for you.
 
 ### A transfer arrived, but still says it is on its way
 
