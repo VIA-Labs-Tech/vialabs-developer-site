@@ -2,17 +2,19 @@
 sidebar_position: 4
 sidebar_label: Overview
 pagination_label: Chains & Wallets
-title: Chains & Wallets
+title: Chains & Wallets in viakit
 description: The chain families viakit supports, and what they share — the Vite plugin, phone wallets and hiding wallets.
 ---
 
-# Chains & Wallets
+# Chains & Wallets in viakit
 
-Each chain family is **one package and one line in `createCore`**. Add the ones your users need.
+A chain family is a group of chains that share wallets and addresses: EVM, Cardano, Midnight or Stellar. Each chain family is **one package and one line in `createCore`**. Add the ones your users need.
+
+These pages cover the front end: wallets, balances and signing. For the contracts on each chain, see [Build the Contracts](/docs/#build-the-contracts).
 
 ---
 
-## Overview
+## The Families
 
 Each family has its own page, with its setup, options and wallets:
 
@@ -23,7 +25,7 @@ Each family has its own page, with its setup, options and wallets:
 | [Midnight](/docs/viakit/chains/midnight) | `@viakit/chain-midnight` | Mainnet   | Preview   | Vite plugin                      |
 | [Stellar](/docs/viakit/chains/stellar)   | `@viakit/chain-stellar`  | Mainnet   | Testnet   | Nothing. Bridging is coming soon |
 
-A chain package gives you wallets and balances. To bridge on that family, also pass its VIA entry to the bridge:
+A chain package gives you wallets and balances. To bridge on that family, also pass its VIA entry to the bridge you use, as in `vialabs({ chains: [viaEvm()] })`:
 
 | Family   | VIA entry       | Import from                       |
 | -------- | --------------- | --------------------------------- |

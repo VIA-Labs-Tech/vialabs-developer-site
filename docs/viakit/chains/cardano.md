@@ -5,9 +5,11 @@ title: Cardano in viakit
 description: Set up Cardano in a viakit app — Blockfrost, supported wallets, and reading, signing and sending with Lucid.
 ---
 
-# Cardano
+# Cardano in viakit
 
 `@viakit/chain-cardano` connects CIP-30 wallets on **mainnet** and **Preprod**. It needs a [Blockfrost](#blockfrost) API to send and confirm transactions.
+
+This page covers Cardano wallets in your front end. For the on-chain side, see [Building on Cardano](/docs/examples/cardano/overview).
 
 ---
 

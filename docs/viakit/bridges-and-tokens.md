@@ -1,15 +1,17 @@
 ---
 sidebar_position: 5
 sidebar_label: Bridges & Tokens
-title: Bridges & Tokens
-description: Use VIA's built-in tokens, add the VIA Router, or bridge your own cross-chain token with viakit.
+title: Bridges & Tokens in viakit
+description: Use the built-in tokens, add the VIA Router, or bridge your own cross-chain token with viakit.
 ---
 
-# Bridges & Tokens
+# Bridges & Tokens in viakit
 
 `@viakit/bridge-vialabs` contains **two bridges**. Use either one, or both side by side.
 
-|               | Token bridge                                              | VIA Router                                |
+In viakit, a bridge is a plug-in that knows a set of routes. VIA itself is the messaging protocol underneath.
+
+|               | Direct transfers                                          | VIA Router                                |
 | ------------- | --------------------------------------------------------- | ----------------------------------------- |
 | Function      | `vialabs()`                                               | `viaRouter()`                             |
 | What it moves | Tokens with a VIA contract on each chain, including yours | Any pair of tokens the router can connect |
@@ -19,7 +21,7 @@ description: Use VIA's built-in tokens, add the VIA Router, or bridge your own c
 
 ---
 
-## Token Bridge
+## Direct Transfers
 
 ```ts
 import { createCore } from '@viakit/core'
@@ -33,7 +35,7 @@ export const core = createCore({
 })
 ```
 
-VIA's own tokens, such as USDC and USDM, are built in. The [Overview](/docs/viakit/overview#what-you-can-bridge-today) lists their routes. A route only appears when the chains on both ends are loaded.
+Some tokens, such as USDC and USDM, are built in. The [Overview](/docs/viakit/overview#built-in-tokens-and-routes) lists their routes. A route only appears when the chains on both ends are loaded.
 
 To offer only your own tokens, turn the built-in ones off with `vialabs({ builtIn: false, … })`.
 

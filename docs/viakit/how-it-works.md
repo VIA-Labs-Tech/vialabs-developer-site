@@ -1,11 +1,11 @@
 ---
 sidebar_position: 3
-sidebar_label: How It Works
+sidebar_label: How viakit Works
 title: How viakit Works
 description: How viakit handles wallets, balances, quotes and transfers, from the first click to delivery.
 ---
 
-# How It Works
+# How viakit Works
 
 viakit has **one core that holds all the state**, and everything else plugs into it. This page explains what the core does for you, so you know what to expect when you build on it.
 
@@ -18,11 +18,11 @@ flowchart TB
     APP[Your app] -->|widgets, components, hooks| REACT["@viakit/react<br/>the UI"]
     REACT --> CORE["@viakit/core<br/>wallets, balances, quotes, transfers"]
     CORE --> CHAINS["Chain packages<br/>EVM, Cardano, Midnight, Stellar"]
-    CORE --> BRIDGES["Bridges<br/>VIA tokens, VIA Router"]
+    CORE --> BRIDGES["Bridges<br/>direct transfers, VIA Router"]
 ```
 
 - **Chain packages** know one chain family: its wallets, addresses, balances and how to sign and confirm a transaction
-- **Bridges** know routes: what can go where, what it costs, what to sign and whether it has arrived
+- **Bridges** know routes: what can go where, what it costs, what to sign and whether it has arrived. In viakit, a bridge is a plug-in for the core. VIA itself is the messaging protocol underneath
 - **The core** joins them. It has no chain or bridge code of its own
 - **React** only shows what the core holds. Anything the widgets do, your own code can do too
 

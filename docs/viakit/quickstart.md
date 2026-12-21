@@ -5,7 +5,7 @@ title: viakit Quickstart
 description: Build a working USDC bridge with viakit and React, and send your first testnet transfer.
 ---
 
-# Quickstart
+# viakit Quickstart
 
 Build a page that bridges **USDC from Avalanche Fuji to PandaSea Testnet**. You will start with an empty Vite app and finish with a delivered transfer.
 
@@ -180,7 +180,7 @@ You need nothing on PandaSea. VIA delivers the transfer there for you.
 
 You can close the window, or even reload the page. The transfer keeps its place in the tray and under **Transaction history**.
 
-When it says the transfer has arrived, the USDC is in the same wallet on PandaSea Testnet, shown as `USDC.ava`.
+When it says the transfer has arrived, the USDC is in the same wallet on PandaSea Testnet, shown as `USDC.ava`. That is PandaSea's name for USDC that came from Avalanche.
 
 :::info Button won't let you continue?
 The button always says what is missing, such as "Enter an amount" or "Not enough AVAX". Each message is explained in [Errors & Blockers](/docs/viakit/errors-and-blockers#blockers).
@@ -190,7 +190,7 @@ The button always says what is missing, such as "Enter an amount" or "Not enough
 
 ## Next Steps
 
-- [How It Works](/docs/viakit/how-it-works) — what happened behind that button
+- [How viakit Works](/docs/viakit/how-it-works) — what happened behind that button
 - [Chains & Wallets](/docs/viakit/chains-and-wallets) — add Cardano, Midnight or phone wallets
 - [UI & Theming](/docs/viakit/ui-and-theming) — change the look, or build your own form
 - [Going Live](/docs/viakit/going-live) — what to change before production

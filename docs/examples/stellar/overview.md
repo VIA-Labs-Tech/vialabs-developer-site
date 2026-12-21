@@ -71,4 +71,5 @@ Gateway addresses for every VIA network are on [Supported Networks](/docs/genera
 
 - [Integration Paths](/docs/examples/stellar/integration-paths) — launching your own token or message flow with VIA
 - [Burn & Mint Client](/docs/examples/stellar/mint-burn-client) — the reference client's source, explained piece by piece
+- [Stellar in viakit](/docs/viakit/chains/stellar) — connect Stellar wallets in a web front end
 - [Technology Overview](/docs/general/technology-overview) — the signer and relayer model shared by every VIA chain

@@ -9,6 +9,8 @@ description: Common Solidity errors from VIA Labs contracts and how to resolve t
 
 These are the errors you may encounter when integrating with VIA Labs cross-chain messaging. All errors listed here are thrown by the `ViaIntegrationV1` base contract or within your project contract's `messageProcess()` override.
 
+For the error codes of the viakit front-end kit, see [viakit Errors & Blockers](/docs/viakit/errors-and-blockers).
+
 ---
 
 ## Configuration Errors

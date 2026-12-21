@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from '@docusaurus/Link';
-import { HelloIcon, BurnMintIcon, LockMintIcon, LockReleaseIcon, OracleIcon, WidgetIcon, ArrowIcon } from './icons';
+import { HelloIcon, BurnMintIcon, LockMintIcon, LockReleaseIcon, OracleIcon, ArrowIcon } from './icons';
 import Section from './Section';
 
 type QuickstartItem = {
@@ -41,17 +41,11 @@ const quickstarts: QuickstartItem[] = [
     description: 'Connect any off-chain data source to your smart contracts across chains.',
     link: '/docs/examples/private-oracle',
   },
-  {
-    icon: <WidgetIcon />,
-    title: 'viakit',
-    description: 'Put a token bridge on your website with React: wallets, quotes, transfers and tracking.',
-    link: '/docs/viakit/quickstart',
-  },
 ];
 
 export default function QuickstartSection() {
   return (
-    <Section title="Start Building" subtitle="EVM quickstarts — issue cross-chain assets or send data to blockchains." tone="surface">
+    <Section title="Build the Contracts" subtitle="EVM quickstarts — issue cross-chain assets or send data to blockchains." tone="surface">
       <div className="grid grid-cols-3 max-lg:grid-cols-2 max-md:grid-cols-1 gap-[1.25rem] mt-8">
         {quickstarts.map((item) => (
           <Link

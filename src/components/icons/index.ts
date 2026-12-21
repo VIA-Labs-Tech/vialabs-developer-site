@@ -4,6 +4,8 @@ export { default as LockMintIcon } from './LockMintIcon';
 export { default as LockReleaseIcon } from './LockReleaseIcon';
 export { default as OracleIcon } from './OracleIcon';
 export { default as WidgetIcon } from './WidgetIcon';
+export { default as TerminalIcon } from './TerminalIcon';
+export { default as TokenAddIcon } from './TokenAddIcon';
 export { default as NetworkIcon } from './NetworkIcon';
 export { default as DirectIcon } from './DirectIcon';
 export { default as ShieldIcon } from './ShieldIcon';

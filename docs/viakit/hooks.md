@@ -1,11 +1,11 @@
 ---
 sidebar_position: 9
 sidebar_label: Hooks
-title: Hooks Reference
+title: viakit Hooks Reference
 description: Every React hook in @viakit/react — what it returns, when it re-renders, and how to use it.
 ---
 
-# Hooks
+# viakit Hooks Reference
 
 All hooks come from `@viakit/react` and must be used **inside `CoreProvider`**. They read the core's stores and hand you its actions. Outside the provider they throw `CONFIG_INVALID`.
 

@@ -19,7 +19,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: "category",
-      label: "Build",
+      label: "Build: Contracts",
       collapsed: false,
       items: [
         {
@@ -76,28 +76,29 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: "category",
-      label: "viakit",
-      collapsed: false,
+      label: "Build: Front End (viakit)",
+      // Clicking the label opens the viakit Overview.
+      link: { type: "doc", id: "viakit/overview" },
+      collapsed: true,
       items: [
-        "viakit/overview",
         "viakit/quickstart",
         "viakit/how-it-works",
         {
           type: "category",
           label: "Chains & Wallets",
-          collapsed: false,
+          link: { type: "doc", id: "viakit/chains-and-wallets" },
+          collapsed: true,
           items: [
-            "viakit/chains-and-wallets",
             "viakit/chains/evm",
             "viakit/chains/cardano",
             "viakit/chains/midnight",
             "viakit/chains/stellar",
           ],
         },
-        "viakit/wallet-kit",
         "viakit/bridges-and-tokens",
         "viakit/ui-and-theming",
         "viakit/recipes",
+        "viakit/wallet-kit",
         "viakit/without-react",
         "viakit/going-live",
         {

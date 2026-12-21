@@ -170,3 +170,4 @@ Expect protocol fees of a few ADA per message on each chain, plus normal network
 - [Burn & Mint Client](/docs/examples/cardano/mint-burn-client) — the reference client validator, piece by piece
 - [Lock & Release Client](/docs/examples/cardano/lock-release-client) — the vault client for pre-existing tokens
 - [USDM: Cardano ↔ Midnight](/docs/examples/guides/usdm-cardano-midnight) — transfer USDM today, no onboarding required
+- [Cardano in viakit](/docs/viakit/chains/cardano) — connect Cardano wallets in a web front end

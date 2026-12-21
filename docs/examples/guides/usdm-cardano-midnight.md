@@ -242,6 +242,8 @@ await bridgeUSDM({
 
 Optional `onStatus: (step) => ...` streams every phase (`building → completing → signing → submitting → confirming` / `joining → proving → confirming`) for progress UIs. Your frontend owns wallet discovery, connect, and balances — the wallet apis provide all of it.
 
+For a ready-made UI that handles those for you, see [viakit](/docs/viakit/overview). It has USDM between Cardano and Midnight built in.
+
 ### The Vite setup
 
 The dependency stack (Cardano's CML, Midnight's ledger runtime) is wasm + legacy-CJS heavy, and the required workarounds are not guessable. The essentials:

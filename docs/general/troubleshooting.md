@@ -6,6 +6,8 @@ sidebar_position: 7
 
 Common issues and their solutions when working with VIA Labs cross-chain messaging.
 
+This page covers the contracts. For a front end built with viakit, see [viakit: Going Live & Troubleshooting](/docs/viakit/going-live).
+
 ## Message Not Delivered
 
 **Symptom:** You sent a cross-chain message but the destination contract's `messageProcess()` was never called.

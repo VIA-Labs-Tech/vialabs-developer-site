@@ -136,4 +136,5 @@ Two things to know before you plan a Midnight integration.
 
 - [Transfer USDM guide](/docs/examples/guides/usdm-cardano-midnight) — transfer USDM end to end, mainnet or testnet
 - [Building on Cardano](/docs/examples/cardano/overview) — the other half of the Cardano route
+- [Midnight in viakit](/docs/viakit/chains/midnight) — connect Midnight wallets in a web front end
 - [Audits](/docs/general/audits) — what has been audited and by whom

@@ -9,6 +9,15 @@ VIA Labs provides **cross-chain smart contract messaging** across 150+ chains. I
 
 ## Start Building
 
+A cross-chain app has two halves: the contracts on each chain, and the front end your users see. Start with the half you are building.
+
+| You are building | Start here |
+|---|---|
+| Contracts that send and receive messages between chains | [Build the Contracts](#build-the-contracts) |
+| A website where users connect a wallet and move tokens | [Build the Front End](#build-the-front-end) |
+
+## Build the Contracts
+
 Pick your VM. Each has its own integration model.
 
 ### EVM
@@ -41,12 +50,13 @@ More patterns:
 
 - **[Transfer USDM: Cardano ↔ Midnight](/docs/examples/guides/usdm-cardano-midnight)** — Transfer native USDM with one CLI, both directions, mainnet or testnet
 
-### Your Website
+## Build the Front End
 
-**viakit** puts token transfers in your web app: wallets, quotes, sending and delivery tracking.
+**viakit** puts token transfers in your web app: wallets, quotes, sending and delivery tracking. It is a TypeScript and React kit that comes with tokens already set up, and you can add a token you deployed with the contracts above.
 
-- **[viakit Overview](/docs/viakit/overview)** — What it does, its packages, and what you can bridge today
+- **[viakit Overview](/docs/viakit/overview)** — What it does, its packages, and the tokens and routes that are built in
 - **[viakit Quickstart](/docs/viakit/quickstart)** — From an empty React app to a delivered testnet transfer
+- **[Add Your Own Token](/docs/viakit/bridges-and-tokens#add-your-own-token)** — Let users move a token you deployed with the VIA contracts
 
 ## How It Works (30 Seconds)
 

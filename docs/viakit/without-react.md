@@ -5,7 +5,7 @@ title: viakit Without React
 description: Use the viakit core on its own, with any framework or none, to connect wallets and send cross-chain transfers.
 ---
 
-# Without React
+# viakit Without React
 
 `@viakit/core` has **no UI and no framework in it**. Everything the React widgets do goes through the same stores and actions you can call yourself, from Vue, Svelte, plain TypeScript or anything else.
 

@@ -1,11 +1,11 @@
 ---
 sidebar_position: 8
 sidebar_label: Going Live & Troubleshooting
-title: Going Live & Troubleshooting
+title: "viakit: Going Live & Troubleshooting"
 description: What to change before you put a viakit bridge in production, and how to fix common problems.
 ---
 
-# Going Live & Troubleshooting
+# viakit: Going Live & Troubleshooting
 
 A bridge that works on your machine needs **a few changes before production**: access to VIA's APIs for your domain, your own keys and RPCs, and a decision about networks.
 

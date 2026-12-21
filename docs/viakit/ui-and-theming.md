@@ -1,11 +1,11 @@
 ---
 sidebar_position: 6
 sidebar_label: UI & Theming
-title: UI & Theming
+title: viakit UI & Theming
 description: Use the viakit widgets, build your own bridge layout from components and hooks, and match your brand.
 ---
 
-# UI & Theming
+# viakit UI & Theming
 
 `@viakit/react` works at **three levels**: complete widgets, the components they are built from, and the hooks under those. Start with a widget and go one level down where you need more control. You can mix all three on one page.
 

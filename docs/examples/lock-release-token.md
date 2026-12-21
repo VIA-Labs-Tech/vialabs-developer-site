@@ -172,4 +172,5 @@ The destination contract **must hold enough tokens** before users bridge. If the
 
 - [Burn & Mint Token](/docs/examples/burn-mint-token) — for tokens you control (no liquidity needed)
 - [Lock & Mint Token](/docs/examples/lock-mint-token) — bridge without liquidity pools (synthetic on destination)
+- [Add Your Own Token to viakit](/docs/viakit/bridges-and-tokens#add-your-own-token) — give this token a front end, with wallets, quotes and delivery tracking
 - [Contract Source](/docs/general/contract-source) — ViaIntegrationV1 and reference implementations

@@ -10,7 +10,8 @@ import IconExternalLink from '@theme/Icon/ExternalLink';
 // KEEP IN SYNC with sidebars.ts (structure) and doc titles (labels).
 
 type Leaf = {label: string; to: string};
-type Category = {label: string; collapsed: boolean; items: Item[]};
+// `to` is optional: a category with it opens that page when its label is clicked.
+type Category = {label: string; collapsed: boolean; to?: string; items: Item[]};
 type Item = Leaf | Category;
 
 const TREE: Item[] = [
@@ -27,7 +28,7 @@ const TREE: Item[] = [
     ],
   },
   {
-    label: 'Build',
+    label: 'Build: Contracts',
     collapsed: false,
     items: [
       {
@@ -80,27 +81,27 @@ const TREE: Item[] = [
     ],
   },
   {
-    label: 'viakit',
-    collapsed: false,
+    label: 'Build: Front End (viakit)',
+    to: '/docs/viakit/overview',
+    collapsed: true,
     items: [
-      {label: 'Overview', to: '/docs/viakit/overview'},
       {label: 'Quickstart', to: '/docs/viakit/quickstart'},
-      {label: 'How It Works', to: '/docs/viakit/how-it-works'},
+      {label: 'How viakit Works', to: '/docs/viakit/how-it-works'},
       {
         label: 'Chains & Wallets',
-        collapsed: false,
+        to: '/docs/viakit/chains-and-wallets',
+        collapsed: true,
         items: [
-          {label: 'Overview', to: '/docs/viakit/chains-and-wallets'},
           {label: 'EVM', to: '/docs/viakit/chains/evm'},
           {label: 'Cardano', to: '/docs/viakit/chains/cardano'},
           {label: 'Midnight', to: '/docs/viakit/chains/midnight'},
           {label: 'Stellar', to: '/docs/viakit/chains/stellar'},
         ],
       },
-      {label: 'Use as a Wallet Kit', to: '/docs/viakit/wallet-kit'},
       {label: 'Bridges & Tokens', to: '/docs/viakit/bridges-and-tokens'},
       {label: 'UI & Theming', to: '/docs/viakit/ui-and-theming'},
       {label: 'Recipes', to: '/docs/viakit/recipes'},
+      {label: 'Use as a Wallet Kit', to: '/docs/viakit/wallet-kit'},
       {label: 'Without React', to: '/docs/viakit/without-react'},
       {label: 'Going Live & Troubleshooting', to: '/docs/viakit/going-live'},
       {
@@ -150,10 +151,20 @@ function isCategory(item: Item): item is Category {
   return (item as Category).items !== undefined;
 }
 
+function isActive(to: string, pathname: string): boolean {
+  return pathname === to || pathname === `${to}/`;
+}
+
+// True when the current page is this item or sits somewhere under it.
+function containsPath(item: Item, pathname: string): boolean {
+  if (!isCategory(item)) return isActive(item.to, pathname);
+  return (item.to !== undefined && isActive(item.to, pathname)) || item.items.some((c) => containsPath(c, pathname));
+}
+
 function LeafItem({item}: {item: Leaf}) {
   const mobileSidebar = useNavbarMobileSidebar();
   const {pathname} = useLocation();
-  const active = pathname === item.to || pathname === `${item.to}/`;
+  const active = isActive(item.to, pathname);
   return (
     <li className="menu__list-item">
       <Link
@@ -167,24 +178,47 @@ function LeafItem({item}: {item: Leaf}) {
 }
 
 function CategoryItem({item}: {item: Category}) {
-  const [collapsed, setCollapsed] = useState(item.collapsed);
+  const mobileSidebar = useNavbarMobileSidebar();
+  const {pathname} = useLocation();
+  // A category opens on its own when the current page is inside it.
+  const [collapsed, setCollapsed] = useState(item.collapsed && !containsPath(item, pathname));
   return (
     <li className={clsx('menu__list-item', collapsed && 'menu__list-item--collapsed')}>
       <div className="menu__list-item-collapsible">
-        <a
-          role="button"
-          tabIndex={0}
-          aria-expanded={!collapsed}
-          className="menu__link menu__link--sublist menu__link--sublist-caret"
-          onClick={() => setCollapsed((c) => !c)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              setCollapsed((c) => !c);
-            }
-          }}>
-          {item.label}
-        </a>
+        {item.to ? (
+          <>
+            <Link
+              className={clsx('menu__link menu__link--sublist', isActive(item.to, pathname) && 'menu__link--active')}
+              // Keep the arrow next to the label, like the categories without a page.
+              style={{flex: '0 1 auto'}}
+              to={item.to}
+              onClick={() => mobileSidebar.toggle()}>
+              {item.label}
+            </Link>
+            <button
+              type="button"
+              aria-label={`${collapsed ? 'Expand' : 'Collapse'} ${item.label}`}
+              aria-expanded={!collapsed}
+              className="clean-btn menu__caret"
+              onClick={() => setCollapsed((c) => !c)}
+            />
+          </>
+        ) : (
+          <a
+            role="button"
+            tabIndex={0}
+            aria-expanded={!collapsed}
+            className="menu__link menu__link--sublist menu__link--sublist-caret"
+            onClick={() => setCollapsed((c) => !c)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setCollapsed((c) => !c);
+              }
+            }}>
+            {item.label}
+          </a>
+        )}
       </div>
       {!collapsed && (
         <ul className="menu__list">

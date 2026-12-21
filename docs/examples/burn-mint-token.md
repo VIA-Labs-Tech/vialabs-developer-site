@@ -130,4 +130,5 @@ On testnets, message delivery is currently free — no value needs to be attache
 ## Next Steps
 
 - [Lock & Release Token](/docs/examples/lock-release-token) — bridge tokens you don't control
+- [Add Your Own Token to viakit](/docs/viakit/bridges-and-tokens#add-your-own-token) — give this token a front end, with wallets, quotes and delivery tracking
 - [Contract Source](/docs/general/contract-source) — ViaIntegrationV1 and reference implementations

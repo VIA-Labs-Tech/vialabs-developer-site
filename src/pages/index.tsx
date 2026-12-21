@@ -4,6 +4,7 @@ import Layout from '@theme/Layout';
 import HeroSection from '../components/HeroSection';
 import VMSection from '../components/VMSection';
 import QuickstartSection from '../components/QuickstartSection';
+import FrontEndSection from '../components/FrontEndSection';
 import FeaturesSection from '../components/FeaturesSection';
 import CodeSection from '../components/CodeSection';
 import ExploreSection from '../components/ExploreSection';
@@ -38,6 +39,7 @@ export default function Home(): ReactNode {
           <HeroSection />
           <VMSection />
           <QuickstartSection />
+          <FrontEndSection />
           <FeaturesSection />
           <CodeSection />
           <ExploreSection />

@@ -1,11 +1,11 @@
 ---
 sidebar_position: 12
 sidebar_label: Package Options
-title: Package Options Reference
-description: Every option of the chain packages, the VIA Labs bridge, WalletConnect and the Vite plugin.
+title: viakit Package Options Reference
+description: Every option of the chain packages, the VIA Labs adapter, WalletConnect and the Vite plugin.
 ---
 
-# Package Options
+# viakit Package Options Reference
 
 Every option of every package you pass to `createCore`. Most apps need only a few. **Anything not listed as required can be left out.**
 
@@ -16,7 +16,7 @@ The chain packages have their options on the page of their family:
 | [`evm()`](/docs/viakit/chains/evm#options)           | `@viakit/chain-evm`      |
 | [`cardano()`](/docs/viakit/chains/cardano#options)   | `@viakit/chain-cardano`  |
 | [`midnight()`](/docs/viakit/chains/midnight#options) | `@viakit/chain-midnight` |
-| [`stellar()`](/docs/viakit/chains/stellar)           | `@viakit/chain-stellar`  |
+| [`stellar()`](/docs/viakit/chains/stellar#options)   | `@viakit/chain-stellar`  |
 
 The others are on this page:
 
@@ -35,7 +35,7 @@ The others are on this page:
 | --------- | --------------- | -------- | ----------------------------------------------------------------------------------- |
 | `chains`  | `ViaFamily[]`   | Required | One entry per chain family, see below                                               |
 | `tokens`  | `TokenConfig[]` | None     | Your own tokens                                                                     |
-| `builtIn` | `boolean`       | `true`   | Include the tokens VIA Labs already bridges                                         |
+| `builtIn` | `boolean`       | `true`   | Include the built-in tokens                                                         |
 | `scan`    | `object`        | VIA Scan | `api` is where deliveries are tracked, `site` is where links go. Set either or both |
 
 **Chain entries:**

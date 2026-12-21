@@ -1,11 +1,11 @@
 ---
 sidebar_position: 14
 sidebar_label: Recipes
-title: Recipes
+title: viakit Recipes
 description: Short, complete answers to common viakit jobs — a page for one token, your own connect button, deposits to a fixed address, and reporting transfers to your backend.
 ---
 
-# Recipes
+# viakit Recipes
 
 Short answers to **common jobs**, each one complete enough to copy. They all use the `core` from the [Quickstart](/docs/viakit/quickstart#step-2-create-the-core), and the components go inside `CoreProvider`.
 
@@ -23,7 +23,7 @@ Short answers to **common jobs**, each one complete enough to copy. They all use
 
 ## A Page for One Token
 
-Turn VIA's built-in tokens off, so your token is the only one the app knows a route for. `myToken` is the file from [Add Your Own Token](/docs/viakit/bridges-and-tokens#step-2-describe-the-token).
+Turn the built-in tokens off, so your token is the only one the app knows a route for. `myToken` is the file from [Add Your Own Token](/docs/viakit/bridges-and-tokens#step-2-describe-the-token).
 
 ```ts
 import { createCore } from '@viakit/core'

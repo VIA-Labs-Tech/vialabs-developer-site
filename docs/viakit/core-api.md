@@ -1,11 +1,11 @@
 ---
 sidebar_position: 11
 sidebar_label: Core API
-title: Core API Reference
+title: viakit Core API Reference
 description: createCore options and every store, action, event and helper in @viakit/core.
 ---
 
-# Core API
+# viakit Core API Reference
 
 `@viakit/core` is the engine under every viakit app. **`createCore()` returns one object** that holds all state and every action.
 

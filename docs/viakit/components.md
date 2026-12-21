@@ -1,18 +1,18 @@
 ---
 sidebar_position: 10
 sidebar_label: Components
-title: Components Reference
+title: viakit Components Reference
 description: Every widget, component and primitive in @viakit/react, what it does, and its props.
 ---
 
-# Components
+# viakit Components Reference
 
 viakit's UI comes in three sizes. **Start with a widget**, and drop down a level when you need your own layout.
 
 | Level | What it is | Import from |
 |---|---|---|
 | [Widgets](#widgets) | Finished features, such as a whole bridge | `@viakit/react` |
-| [Components](#components-1) | The parts widgets are made of. They read the core themselves | `@viakit/react` |
+| [Components](#components)   | The parts widgets are made of. They read the core themselves | `@viakit/react` |
 | [Primitives](#primitives) | Plain buttons, cards and inputs, with no wallet logic | `@viakit/react/primitives` |
 
 Widgets and components need [`CoreProvider`](#coreprovider) above them. Components that share a form stay in step without any wiring: there is one bridge form per core.

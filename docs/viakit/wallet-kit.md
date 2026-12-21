@@ -5,7 +5,7 @@ title: Use viakit as a Wallet Kit
 description: Read EVM, Cardano, Midnight and Stellar without a wallet, then connect wallets, sign and send — no bridge needed.
 ---
 
-# Use as a Wallet Kit
+# Use viakit as a Wallet Kit
 
 You don't need a bridge to use viakit. Leave `bridges` out, and every chain family gives you two things: **a client to read the chain**, with no wallet, and **the connected wallet**, to sign and send.
 
@@ -182,6 +182,8 @@ These transactions are yours to follow. They are not in `core.transfers`. After 
 On Cardano, Midnight and Stellar the user changes network in the wallet itself. Check `wallet.network.ok`.
 
 ---
+
+## Other Chain Families
 
 Each family's page has a working example:
 

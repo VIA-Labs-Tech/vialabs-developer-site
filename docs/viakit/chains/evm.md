@@ -5,9 +5,11 @@ title: EVM Chains in viakit
 description: Load EVM chains in a viakit app, use your own RPCs, add a chain viakit doesn't know, and see every built-in chain ID.
 ---
 
-# EVM
+# EVM Chains in viakit
 
 `@viakit/chain-evm` connects browser and phone wallets on **62 built-in EVM chains**, and on any other EVM chain you describe.
+
+This page covers EVM wallets in your front end. To write the contracts, start with [Hello World](/docs/examples/hello-world).
 
 ---
 

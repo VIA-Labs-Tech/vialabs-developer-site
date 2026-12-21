@@ -5,17 +5,29 @@ title: Stellar in viakit
 description: Connect Freighter, show balances, and sign and send on Stellar in a viakit app.
 ---
 
-# Stellar
+# Stellar in viakit
+
+`@viakit/chain-stellar` connects [Freighter](https://www.freighter.app/) and shows balances on **mainnet** and **testnet**. It needs no keys.
+
+This page covers Stellar wallets in your front end.
+
+:::info Coming soon
+Bridging on Stellar is coming soon to viakit. VIA's contracts are already live there: see [VIA on Stellar](/docs/examples/stellar/overview).
+:::
+
+---
+
+## Set Up
 
 ```bash
 npm install @viakit/chain-stellar
 ```
 
-Add `stellar()` to `chains` to connect [Freighter](https://www.freighter.app/) and show balances, on mainnet and testnet. It needs no keys.
+Add `stellar()` to `chains` in `createCore`.
 
-:::info Coming soon
-Bridging on Stellar is coming soon to viakit.
-:::
+---
+
+## Options
 
 | Option             | Type                     | Default     | What it does                                                |
 | ------------------ | ------------------------ | ----------- | ----------------------------------------------------------- |

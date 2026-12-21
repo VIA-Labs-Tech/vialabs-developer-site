@@ -40,6 +40,14 @@ import Head from '@docusaurus/Head';
         },
         {
           "@type": "Question",
+          "name": "Does VIA Labs have a front-end kit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. viakit is a TypeScript and React kit that puts token transfers in your web app: wallets, quotes, sending and delivery tracking. It works on EVM chains, Cardano and Midnight."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How many blockchain networks does VIA Labs support?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -103,6 +111,10 @@ See the [Hello World quickstart](/docs/examples/hello-world) for a complete walk
 ### What programming languages are supported?
 
 VIA Labs supports **Solidity** for EVM chains, **Aiken** for Cardano, **Compact** for Midnight, and **Rust** (Soroban) for Stellar — see [Building on Cardano](/docs/examples/cardano/overview), [Building on Midnight](/docs/examples/midnight/overview), and [VIA on Stellar](/docs/examples/stellar/overview).
+
+### Is there a front-end kit?
+
+Yes. **viakit** is a TypeScript and React kit that puts token transfers in your web app: wallets, quotes, sending and delivery tracking. It works on EVM chains, Cardano and Midnight. Start with the [viakit Overview](/docs/viakit/overview) or the [viakit Quickstart](/docs/viakit/quickstart).
 
 ### How many networks are supported?
 

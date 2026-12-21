@@ -5,9 +5,11 @@ title: Midnight in viakit
 description: Set up Midnight in a viakit app — the wallet, fees in DUST, your own indexer, and reading and sending with Midnight.js.
 ---
 
-# Midnight
+# Midnight in viakit
 
 `@viakit/chain-midnight` connects Midnight wallets on **mainnet** and **Preview**. It works without any keys.
+
+This page covers Midnight wallets in your front end. For the on-chain side, see [Building on Midnight](/docs/examples/midnight/overview).
 
 ---
 

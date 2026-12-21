@@ -1,11 +1,11 @@
 ---
 sidebar_position: 13
 sidebar_label: Errors & Blockers
-title: Errors & Blockers Reference
+title: viakit Errors & Blockers Reference
 description: Every viakit error code and blocker, what it means, and what to tell the user.
 ---
 
-# Errors & Blockers
+# viakit Errors & Blockers Reference
 
 viakit has two ways to say that something isn't right:
 
@@ -237,4 +237,4 @@ Never force a retry on your own. If the first transaction did go out, the user p
 ## Related
 
 - [Going Live & Troubleshooting](/docs/viakit/going-live) — fixes for common problems
-- [How It Works](/docs/viakit/how-it-works) — what happens between submit and delivery
+- [How viakit Works](/docs/viakit/how-it-works) — what happens between submit and delivery
