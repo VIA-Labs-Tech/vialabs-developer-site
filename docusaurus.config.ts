@@ -60,8 +60,6 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          editUrl:
-            'https://github.com/VIA-Labs-Tech/vialabs-developer-site/tree/main/',
         },
         blog: false,
         theme: {
@@ -131,7 +129,7 @@ const config: Config = {
               to: '/docs/general/supported-networks',
             },
             {
-              label: 'viakit',
+              label: 'viakit Overview',
               to: '/docs/viakit/overview',
             },
           ],
@@ -152,7 +150,7 @@ const config: Config = {
               to: '/docs/examples/private-oracle',
             },
             {
-              label: 'viakit',
+              label: 'viakit Quickstart',
               to: '/docs/viakit/quickstart',
             },
           ],
