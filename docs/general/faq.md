@@ -48,6 +48,14 @@ import Head from '@docusaurus/Head';
         },
         {
           "@type": "Question",
+          "name": "What license covers VIA's contracts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The contract files you copy from the docs are open source under the MIT License, so you can use them in commercial and closed-source projects. The license does not cover the VIA Gateway or viakit."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How many blockchain networks does VIA Labs support?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -115,6 +123,10 @@ VIA Labs supports **Solidity** for EVM chains, **Aiken** for Cardano, **Compact*
 ### Is there a front-end kit?
 
 Yes. **viakit** is a TypeScript and React kit that puts token transfers in your web app: wallets, quotes, sending and delivery tracking. It works on EVM chains, Cardano and Midnight. Start with the [viakit Overview](/docs/viakit/overview) or the [viakit Quickstart](/docs/viakit/quickstart).
+
+### What license covers VIA's contracts?
+
+The contract files you copy from the docs are open source under the **MIT License**, so you can use them in commercial and closed-source projects. The license does not cover the VIA Gateway or viakit. See [License](/docs/general/contract-source#license).
 
 ### How many networks are supported?
 

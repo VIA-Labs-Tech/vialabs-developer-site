@@ -62,7 +62,8 @@ npm install @openzeppelin/contracts@^4
 <summary>Expand to copy — contracts/via/ViaIntegrationV1.sol</summary>
 
 ```solidity
-// SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 VIA Labs LLC
 pragma solidity ^0.8.17;
 
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -260,7 +261,8 @@ These 4 files are imported by ViaIntegrationV1. Copy them into `contracts/via/` 
 <summary>Expand to copy all 4 interface files</summary>
 
 ```solidity title="contracts/via/IViaGatewayV1.sol"
-// SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 VIA Labs LLC
 pragma solidity ^0.8.17;
 
 interface IViaGatewayV1 {
@@ -278,7 +280,8 @@ interface IViaGatewayV1 {
 ```
 
 ```solidity title="contracts/via/IViaIntegrationV1.sol"
-// SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 VIA Labs LLC
 pragma solidity ^0.8.17;
 
 interface IViaIntegrationV1 {
@@ -292,7 +295,8 @@ interface IViaIntegrationV1 {
 ```
 
 ```solidity title="contracts/via/IFeeCollector.sol"
-// SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 VIA Labs LLC
 pragma solidity ^0.8.17;
 
 interface IFeeCollector {
@@ -303,7 +307,8 @@ interface IFeeCollector {
 ```
 
 ```solidity title="contracts/via/IGasCollector.sol"
-// SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 VIA Labs LLC
 pragma solidity ^0.8.17;
 
 interface IGasCollector {
@@ -319,7 +324,7 @@ interface IGasCollector {
 
 ## Reference Implementations
 
-Tested contracts from the VIA Labs contract suite. Copy into `contracts/` and use directly.
+Reference contracts from the VIA Labs contract suite. Copy them into `contracts/`, then test your deployment on testnet before you go to mainnet.
 
 | Contract | Pattern | Full Reference |
 |----------|---------|----------------|
@@ -327,13 +332,16 @@ Tested contracts from the VIA Labs contract suite. Copy into `contracts/` and us
 | **VIALockerRelease.sol** | Lock on source, release from pool on destination | [Reference](/docs/general/ref-locker-release) \| [Build Guide](/docs/examples/lock-release-token) |
 | **VIAMintBurnTokenCardano.sol** | Burn and mint on routes that include Cardano | [Reference](/docs/general/ref-mint-burn-cardano) \| [Cardano Client](/docs/examples/cardano/mint-burn-client) |
 
+Anastasia Labs [audited](/docs/general/audits) `ViaIntegrationV1`, its four interfaces, `VIAMintBurnTokenMinimal`, and `VIALockerRelease` in May 2026.
+
 ### VIAMintBurnTokenMinimal.sol
 
 <details>
 <summary>Expand to copy — contracts/VIAMintBurnTokenMinimal.sol</summary>
 
 ```solidity
-// SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 VIA Labs LLC
 pragma solidity ^0.8.17;
 
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
@@ -456,7 +464,8 @@ contract VIAMintBurnTokenMinimal is
 <summary>Expand to copy — contracts/VIALockerRelease.sol</summary>
 
 ```solidity
-// SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 VIA Labs LLC
 pragma solidity ^0.8.17;
 
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -572,7 +581,8 @@ The EVM side of a burn and mint route with Cardano. It packs messages in VILR, t
 <summary>Expand to copy — contracts/VIAMintBurnTokenCardano.sol</summary>
 
 ```solidity
-// SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 VIA Labs LLC
 pragma solidity ^0.8.17;
 
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
@@ -735,6 +745,49 @@ contract VIAMintBurnTokenCardano is
         _mint(recipientAddress, amount);
     }
 }
+```
+
+</details>
+
+---
+
+## License
+
+The eight contract files on this page are open source under the MIT License. So are the contracts in the [Hello World](/docs/examples/hello-world) and [Private Oracle](/docs/examples/private-oracle) examples. You can use them, change them, and ship them in commercial or closed-source projects. When you share the code, keep its copyright line and include the license text below.
+
+The MIT License covers only those files. It does not cover:
+
+- The VIA Gateway, the signers and relayers, or AnyToAny
+- [viakit](/docs/viakit/overview#license), which has its own license
+- The VIA name and logo
+
+Do not present a contract you deploy as one that VIA Labs runs. Your use of the VIA Network is covered by [Legal & Disclaimers](/docs/legal/disclaimers).
+
+<details>
+<summary>Read the MIT License</summary>
+
+```text title="LICENSE"
+MIT License
+
+Copyright (c) 2026 VIA Labs LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
 
 </details>

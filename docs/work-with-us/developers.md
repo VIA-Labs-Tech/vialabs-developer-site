@@ -19,7 +19,7 @@ Add cross-chain capabilities to your existing project:
 
 ### Contribute
 
-Our repositories are open source. Contributions are welcome:
+Our published contracts are open source under the [MIT License](/docs/general/contract-source#license). Contributions are welcome:
 
 - [GitHub Organization](https://github.com/VIA-Labs-Tech)
 - Report bugs via GitHub Issues

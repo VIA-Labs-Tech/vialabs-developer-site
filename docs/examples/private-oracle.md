@@ -48,6 +48,7 @@ Create `contracts/OracleWriter.sol`:
 
 ```solidity
 // SPDX-License-Identifier: MIT
+// Copyright (c) 2026 VIA Labs LLC
 pragma solidity ^0.8.17;
 
 import "./via/ViaIntegrationV1.sol";
@@ -114,6 +115,7 @@ Create `contracts/OracleReader.sol`:
 
 ```solidity
 // SPDX-License-Identifier: MIT
+// Copyright (c) 2026 VIA Labs LLC
 pragma solidity ^0.8.17;
 
 import "./via/ViaIntegrationV1.sol";
